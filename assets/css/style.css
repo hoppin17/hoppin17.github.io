@@ -1,0 +1,102 @@
+:root {
+  --bg: #f6f7f9;
+  --ink: #1c2230;
+  --muted: #5d6676;
+  --line: #dde1e8;
+  --me: #2c64c9;
+  --me-bg: #eaf0fb;
+  --ai-bg: #ffffff;
+  --note: #a86a12;
+  --note-bg: #fdf6ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15181e;
+    --ink: #e4e7ed;
+    --muted: #9aa3b2;
+    --line: #2c323d;
+    --me: #7aa5f0;
+    --me-bg: #1c2638;
+    --ai-bg: #1b1f27;
+    --note: #e0a64a;
+    --note-bg: #2a2317;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.75;
+  word-break: keep-all;
+}
+main, .site-header, .site-footer {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+a { color: var(--me); }
+a:focus-visible { outline: 2px solid var(--me); outline-offset: 2px; }
+
+.site-header { padding-top: 32px; padding-bottom: 24px; }
+.site-title { color: var(--ink); font-weight: 700; text-decoration: none; }
+.site-footer {
+  display: flex; gap: 16px;
+  margin-top: 64px; padding-top: 24px; padding-bottom: 48px;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+
+.post h1 { font-size: 1.75rem; line-height: 1.35; margin: 0 0 4px; }
+.post-date { color: var(--muted); margin: 0 0 32px; }
+
+.post-list { list-style: none; padding: 0; }
+.post-list li {
+  display: flex; justify-content: space-between; gap: 16px;
+  padding: 12px 0; border-bottom: 1px solid var(--line);
+}
+.post-list span { color: var(--muted); white-space: nowrap; }
+
+/* 대화 구분: 나 / Google AI / 주석 */
+.msg, .note {
+  margin: 20px 0;
+  padding: 14px 18px;
+  border-radius: 8px;
+}
+.msg::before, .note::before {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.msg.me {
+  background: var(--me-bg);
+  border-left: 4px solid var(--me);
+  margin-left: 12%;
+}
+.msg.me::before { content: "나"; color: var(--me); }
+.msg.ai {
+  background: var(--ai-bg);
+  border: 1px solid var(--line);
+}
+.msg.ai::before { content: "Google AI"; color: var(--muted); }
+.note {
+  background: var(--note-bg);
+  border: 1px dashed var(--note);
+  font-size: 0.92rem;
+}
+.note::before { content: "주석 (나중에 덧붙임)"; color: var(--note); }
+
+.msg > :last-child, .note > :last-child { margin-bottom: 0; }
+.msg h2, .msg h3 { font-size: 1.05rem; margin-top: 1.4em; }
+
+table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 0.92rem; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; }
+hr { border: 0; border-top: 1px solid var(--line); }
+.legend { color: var(--muted); font-size: 0.92rem; }
+
+@media (max-width: 560px) {
+  .msg.me { margin-left: 0; }
+}

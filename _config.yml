@@ -1,0 +1,15 @@
+title: 김동은의 기록
+description: 데이터와 자동화, 그리고 생각을 정리하는 곳
+url: https://hoppin17.github.io
+lang: ko
+timezone: Asia/Seoul
+markdown: kramdown
+permalink: /:year/:month/:day/:title/
+
+author:
+  name: 김동은
+  github: hoppin17
+  linkedin: https://www.linkedin.com/in/%EB%8F%99%EC%9D%80-%EA%B9%80-935120333
+
+plugins:
+  - jekyll-seo-tag
