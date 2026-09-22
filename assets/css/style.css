@@ -100,3 +100,51 @@ hr { border: 0; border-top: 1px solid var(--line); }
 @media (max-width: 560px) {
   .msg.me { margin-left: 0; }
 }
+
+/* 본문 리드 */
+.lede { color: var(--muted); font-size: 1.05rem; margin: -20px 0 32px; }
+
+/* 사진 */
+figure { margin: 28px 0; }
+figure img {
+  display: block; width: 100%; height: auto;
+  border: 1px solid var(--line); border-radius: 8px;
+}
+figcaption {
+  margin-top: 8px; text-align: center;
+  color: var(--muted); font-size: 0.86rem;
+}
+
+/* 차트 */
+.chart {
+  display: block; width: 100%; height: auto; margin: 28px 0 8px;
+  --s1: #2a78d6;  /* 총점 */
+  --s2: #eb6834;  /* 실질 */
+}
+@media (prefers-color-scheme: dark) {
+  .chart { --s1: #3987e5; --s2: #d95926; }
+}
+.chart .grid, .chart .divider { stroke: var(--line); stroke-width: 1; }
+.chart .tick { fill: var(--muted); font-size: 12px; }
+.chart .tick.name { fill: var(--ink); font-size: 13px; }
+.chart .note { fill: var(--muted); font-size: 11.5px; }
+.chart .val { fill: var(--ink); font-size: 13px; font-weight: 700; }
+.chart .cut { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.chart .cut-label { fill: var(--muted); font-size: 12px; font-weight: 700; }
+.chart .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .dash { stroke-dasharray: 6 5; }
+.chart .dot { stroke: var(--bg); stroke-width: 2; }
+.chart .lab { font-size: 13px; font-weight: 700; }
+.chart .s1 { stroke: var(--s1); }
+.chart .s2 { stroke: var(--s2); }
+.chart .bar { stroke: none; }
+.chart .s1.bar, .chart .s1.dot { fill: var(--s1); }
+.chart .s2.dot { fill: var(--s2); }
+.chart text.s1 { fill: var(--s1); stroke: none; }
+.chart text.s2 { fill: var(--s2); stroke: none; }
+
+details.data { margin: 0 0 28px; font-size: 0.92rem; }
+details.data summary { color: var(--muted); cursor: pointer; }
+details.data table { margin-top: 12px; }
+
+.strike { text-decoration: line-through; color: var(--muted); }
