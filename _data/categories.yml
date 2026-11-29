@@ -1,0 +1,20 @@
+# 글 페이지에 보이는 카테고리 목록입니다.
+# 글 파일 맨 위(front matter)에 category: 아래의 id 값을 적으면 그 칸에 들어갑니다.
+- name: 작업 기록
+  id: work
+- name: 공부·자격증
+  children:
+    - name: 보험계리사
+      children:
+        - name: 1차
+          children:
+            - name: 경제학원론
+              id: actuary-1-econ
+    - name: 정보보안기사
+      children:
+        - name: 필기
+          id: infosec-written
+        - name: 실기
+          id: infosec-practical
+- name: 생각·기록
+  id: thoughts

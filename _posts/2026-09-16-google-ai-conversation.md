@@ -1,5 +1,6 @@
 ---
 layout: post
+category: thoughts
 title: "로비에서 교육까지: Google AI와 나눈 대화 원문"
 description: "미국 로비 제도에서 시작해 민주주의, 자본주의, 교육까지 이어진 Google 검색 AI와의 대화 기록"
 ---

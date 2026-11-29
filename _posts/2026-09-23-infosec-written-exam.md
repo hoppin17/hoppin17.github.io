@@ -1,5 +1,6 @@
 ---
 layout: post
+category: infosec-written
 title: "정보보안기사 필기, 1문제 차이로 겨우 붙었다"
 description: "배경지식 제로인 직장인이 3주 만에 정보보안기사 필기에 합격한 기록. 기출 1회독을 어떻게 기록했는지, AI를 어디에 썼고 어디까지 도움이 됐는지."
 ---

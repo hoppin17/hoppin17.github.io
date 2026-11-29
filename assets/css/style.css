@@ -148,3 +148,53 @@ details.data summary { color: var(--muted); cursor: pointer; }
 details.data table { margin-top: 12px; }
 
 .strike { text-decoration: line-through; color: var(--muted); }
+
+/* 상단 메뉴 */
+.site-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; }
+.site-nav { display: flex; gap: 18px; font-size: 0.95rem; }
+.site-nav a { color: var(--muted); text-decoration: none; }
+.site-nav a:hover, .site-nav a.active { color: var(--ink); }
+.site-nav a.active { font-weight: 700; }
+
+/* 글 페이지 카테고리 */
+.cat-name { margin: 0; line-height: 1.4; }
+.cat.depth-0 { margin-bottom: 40px; }
+.cat.depth-0 > .cat-name { font-size: 1.3rem; padding-bottom: 6px; border-bottom: 2px solid var(--ink); }
+.cat.depth-1 { margin-top: 20px; }
+.cat.depth-1 > .cat-name { font-size: 1.05rem; }
+.cat.depth-2, .cat.depth-3 { margin-top: 10px; padding-left: 14px; border-left: 2px solid var(--line); }
+.cat.depth-2 > .cat-name, .cat.depth-3 > .cat-name { font-size: 0.95rem; color: var(--muted); }
+.cat .post-list { margin: 4px 0 0; }
+.empty { color: var(--muted); font-size: 0.9rem; margin: 6px 0 0; }
+
+/* 단독 페이지 */
+.page-title { font-size: 1.75rem; margin: 0 0 16px; }
+.lede-about { font-size: 1.15rem; }
+
+/* ===== 왼쪽 사이드바 레이아웃 (디자인 C안) ===== */
+:root { --bg:#ffffff; --ink:#1f2328; --muted:#6e7781; --line:#eaeef2; --me:#1a7f64; --side:#f4f6f5; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171a; --ink:#e6e8ea; --muted:#8b949e; --line:#262b30; --me:#4cc39f; --side:#1b1f23; } }
+body { padding-left: 240px; }
+.site-header { position: fixed; top: 0; left: 0; bottom: 0; width: 240px; max-width: none; margin: 0;
+  flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 28px;
+  padding: 56px 28px; background: var(--side); border-right: 1px solid var(--line); }
+.site-title { font-size: 1.35rem; }
+.site-header .site-tagline { margin: -20px 0 0; font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+.site-nav { flex-direction: column; gap: 10px; }
+.site-nav a.active { color: var(--me); }
+main, .site-footer { max-width: 680px; padding: 0 40px; margin: 0; }
+main { padding-top: 56px; }
+.cat.depth-0 > .cat-name { font-size: 1.15rem; border-bottom: 1px solid var(--line); }
+.cat.depth-2, .cat.depth-3 { border-left-color: var(--me); }
+.post-list li { border-bottom: 0; padding: 6px 0; }
+.post-list a { color: var(--ink); text-decoration: none; }
+.post-list a:hover { color: var(--me); }
+.site-footer { border-top: 0; }
+@media (max-width: 760px) {
+  body { padding-left: 0; }
+  .site-header { position: static; width: auto; padding: 32px 20px; gap: 14px; }
+  .site-nav { flex-direction: row; gap: 18px; }
+  main, .site-footer { padding: 0 20px; }
+  main { padding-top: 28px; }
+  .site-header .site-tagline { margin-top: -10px; }
+}

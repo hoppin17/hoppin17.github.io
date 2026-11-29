@@ -1,0 +1,24 @@
+{%- for cat in include.items -%}
+<section class="cat depth-{{ include.depth }}">
+  <h{{ include.depth | plus: 2 }} class="cat-name">{{ cat.name }}</h{{ include.depth | plus: 2 }}>
+  {%- if cat.id -%}
+    {%- assign posts = site.posts | where: "category", cat.id -%}
+    {%- if posts.size > 0 -%}
+    <ul class="post-list">
+      {%- for post in posts %}
+      <li>
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        <span>{{ post.date | date: "%Y-%m-%d" }}</span>
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- else -%}
+    <p class="empty">아직 글이 없어요.</p>
+    {%- endif -%}
+  {%- endif -%}
+  {%- if cat.children -%}
+    {%- assign next = include.depth | plus: 1 -%}
+    {% include category-tree.html items=cat.children depth=next %}
+  {%- endif -%}
+</section>
+{%- endfor -%}
