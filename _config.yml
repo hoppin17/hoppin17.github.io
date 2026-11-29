@@ -12,5 +12,12 @@ author:
   github: hoppin17
   linkedin: https://www.linkedin.com/in/%EB%8F%99%EC%9D%80-%EA%B9%80-935120333
 
+webmaster_verifications:
+  google: 5TcAmyhqgNmTw-1iJkqkb6_VgYhjVv4Vzty4F9JY7oA
+
 plugins:
   - jekyll-seo-tag
+  - jekyll-sitemap
+
+exclude:
+  - README.md
