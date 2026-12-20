@@ -24,5 +24,8 @@
     <a href="{{ site.author.linkedin }}">LinkedIn</a>
     <a href="https://github.com/{{ site.author.github }}">GitHub</a>
   </footer>
+  {% if site.goatcounter and jekyll.environment == "production" %}
+  <script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  {% endif %}
 </body>
 </html>
